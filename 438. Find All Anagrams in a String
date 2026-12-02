@@ -1,0 +1,28 @@
+class Solution:
+    def findAnagrams(self, s: str, p: str) -> list[int]:
+        checkmap = {}
+        currentwindow = {}
+        lp = len(p) - 1
+        result = []
+
+        for ch in p:
+            checkmap[ch] = checkmap.get(ch,0)+1
+        left = 0
+        for right in range(len(s)):
+            currentwindow[s[right]] = currentwindow.get(s[right],0)+1
+            if right > lp:
+                currentwindow[s[left]] -= 1
+                if currentwindow[s[left]] == 0 :
+                    del currentwindow[s[left]]
+                left +=1
+            if right - left + 1 == lp+1:
+                if checkmap == currentwindow:
+                    result.append(left)
+            
+        return result
+
+
+
+                
+
+        
